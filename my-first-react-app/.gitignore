@@ -1,0 +1,17 @@
+# dependencies 
+
+/node_modules
+
+# prod build files
+/dist
+/dist-ssr
+
+# local env variables
+.env
+.env.local
+
+# logs
+npm-debug.log*
+
+# editor 
+.vscode
