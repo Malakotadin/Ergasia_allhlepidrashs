@@ -38,7 +38,7 @@ export default function SubsystemB() {
             ? 'Η μπαταρία εξαντλήθηκε.'
             : values.autonomyH === null
               ? 'Δεν υπάρχει έλλειμμα.'
-              :'Έλλειμμα. Αυτονομία περίπου ${values.autonomyH.toFixed(1)} ώρες.'}
+              :`Έλλειμμα. Αυτονομία περίπου ${values.autonomyH.toFixed(1)} ώρες.`}
         </p>
         <button onClick={actions.togglePause}>
           {state.paused ? 'Επαναφορά defferable loads (?) φορτίων' : 'Παύση defferable (?) φορτίων'}
