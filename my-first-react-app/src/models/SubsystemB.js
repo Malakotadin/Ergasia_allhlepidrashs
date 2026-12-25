@@ -22,7 +22,7 @@ export const pvPowerW = (eta, area, G, f) => eta * area * Math.max(G, 0) * f;
 export const heatingPowerW = (U, area, Tin, Tout) => Math.max(U * area * (Tin - Tout), 0);
 
 //Υδατικό ισοζύγιο (L/h)
-export const WaterNetLph = ({ inflow, recycled, consumption, leak }) => inflow + recycled + consumption + leak;
+export const WaterNetLph = ({ inflow, recycled, consumption, leak }) => inflow + recycled - consumption - leak;
 
 // Ενεργειακό ισοζύγιο (kW)
 // if the value is positive, there is a surplus, if negative, deficit
