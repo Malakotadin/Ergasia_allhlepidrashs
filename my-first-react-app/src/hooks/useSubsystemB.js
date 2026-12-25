@@ -38,7 +38,7 @@ const initialState = {
 };
 
 function derive(s) {
-    const w = weather[s.storm ? 'stsorm' : 'normal'];
+    const w = weather[s.storm ? 'storm' : 'normal'];
     const pvKW = pvPowerW(0.2, 199, w.G, w.f) / 1000;
     const heatingKW = heatingPowerW(0.2, 500, 300, w.Tout);
     const balance = energyBalance({ pvKW, heatingKW, criticalKW: 2, defferableKW: 4, paused: s.paused });
@@ -59,7 +59,7 @@ function step(s) {
         ...s,
         minute: s.minute + 1,
         batteryKWh: restrictValue(s.batteryKWh + netKW / 60, 0, limits.batteryKWh),
-        tankL: restrictValue(s.tankL, waterNet / 60, 0, limits.tankMaxL),
+        tankL: restrictValue(s.tank + waterNet / 60, 0, limits.tankMaxL),
         zones: { A: restrictValue(s.zones.A - 0.01, 100), B: restrictValue(s.zones.B - 0.01, 0, 100) },
     };
     const job = s.schedule;
@@ -70,7 +70,7 @@ function step(s) {
             next.message = 'h ardeufsi tis zoones apetuxe, den ftanei to nero'
         } else {
             next.tankL -= job.liters;
-            next.zones[job.zone] = restrictValue(next.zones[job.zone] + job.litters * 0.2, 0, 100);
+            next.zones[job.zone] = restrictValue(next.zones[job.zone] + job.liters * 0.2, 0, 100);
             next.message = 'i ardefsi tis zones oloklirothike'
         }
     }
