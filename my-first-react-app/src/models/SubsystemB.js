@@ -51,12 +51,8 @@ export const autonomyHours = (usableKWh, netKW) => {
 
 // keep a value within bounds
 export const restrictValue = (v, min, max) => {
-    if (v < min) {
-        return min;
-    }
-    if (v > max) {
-        return max;
-    }
+    if (v < min) return min;
+    if (v > max) return max;
     return v;
 };
 
