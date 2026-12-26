@@ -28,7 +28,7 @@ export const criticalKW = 2;
 // deferrable loads
 export const deferrable = {
     lighting: { name: 'Τεχνητός φωτισμός', kW: 2 },
-    recycling: { name: 'Ανακύκλωση του νερού', kw: 1 },
+    recycling: { name: 'Ανακύκλωση του νερού', kW: 1 },
     rover: { name: 'Φορτιση του rover', kW: 1 },
 };
 
