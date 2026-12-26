@@ -9,6 +9,30 @@ export const limits = {
     maxIrrigationL: 200, // μεγιστη ποσότητα ανα πρόγραμμα
 };
 
+// παράμετροι φωτοβολταϊκού συστήματος
+export const pv = {
+    eta: 0.2,
+    area: 100, //m^2
+};
+
+// παράμετροι του συστήματος της θέρμανσης
+export const heat = {
+    U: 0.2,
+    area: 500,
+    Tin: 293, //εσωτερική θερμοκρασία (K)
+};
+
+// ισχύς των κρίσιμων φορτίων
+export const criticalKW = 2;
+
+// deferrable loads
+export const deferrable = {
+    lighting: { name: 'Τεχνητός φωτισμός', kW: 2 },
+    recycling: { name: 'Ανακύκλωση του νερού', kw: 1 },
+    rover: { name: 'Φορτιση του rover', kW: 1 },
+};
+
+
 // Φωτοβολταϊκή ισχύης, P = η * A * G * f (W)
 // η, Αποδοση,
 // Α: m^2, G: W/m^2
@@ -22,32 +46,42 @@ export const pvPowerW = (eta, area, G, f) => eta * area * Math.max(G, 0) * f;
 export const heatingPowerW = (U, area, Tin, Tout) => Math.max(U * area * (Tin - Tout), 0);
 
 //Υδατικό ισοζύγιο (L/h)
-export const WaterNetLph = ({ inflow, recycled, consumption, leak }) => inflow + recycled - consumption - leak;
+export const waterNetLph = ({ inflow, recycled, consumption, leak }) => inflow + recycled - consumption - leak;
 
 // Ενεργειακό ισοζύγιο (kW)
 // if the value is positive, there is a surplus, if negative, deficit
-export function energyBalance(data) {
-    // στα baseline load δουλεύουν πάντα τα κρίσιμα φορτία και η θέρμανση
-    let loadKW = data.heatingKW + data.criticalKW;
+export function energyBalance(pvKW, heatingKW, loads) {
 
-    // deferrals only count if they are not on pause
-    if (!data.paused) {
-        loadKW = loadKW + data.deferrableKW;
+    // στα baseline load δουλεύουν πάντα τα κρίσιμα φορτία και η θέρμανση
+    let loadKW = heatingKW + criticalKW;
+
+    // deferrable loads only count if they are active
+    if (loads.lighting) {
+        loadKW += deferrable.lighting.kW;
     }
 
-    const netKW = data.pvKW - loadKW; // ισοζύγιο = παραγωγή - κατανάλωση
-    return { loadKW: loadKW, netKW: netKW };
+    if (loads.recycling) {
+        loadKW += deferrable.recycling.kW;
+    }
 
+    if (loads.rover) {
+        loadKW += deferrable.rover.kW;
+    }
+
+    const netKW = pvKW - loadKW; // ισοζύγιο = παραγωγή - κατανάλωση
+
+    return { loadKW: loadKW, netKW: netKW };
 }
 
+
 // autonomy in hours, nullable
-export const autonomyHours = (usableKWh, netKW) => {
-    if (netKW < 0) {
-        return usableKWh / Math.abs(netKW);
+export const hoursLeft = (usable, netRate) => {
+    if (netRate < 0) {
+        return Math.max(usable, 0) / Math.abs(netRate);
     } else {
         return null;
     }
-};
+}
 
 // keep a value within bounds
 export const restrictValue = (v, min, max) => {
@@ -58,10 +92,13 @@ export const restrictValue = (v, min, max) => {
 
 
 // ελεγχος για την άρδευση, επιστρέφει μήνυμα σφάλματος ή null
-export function irrigationError(liters, delayMin, tankL) {
+export function irrigationError(liters, delayMin, tankL, netLph = 0) {
     if (!Number.isFinite(liters) || liters <= 0) return 'Give a value above 0';
     if (liters > limits.maxIrrigationL) return 'Surpassed max quantity';
-    if (!Number.isInteger(delayMin) || delayMin < 0) return 'Value should be positive integer above 0'
-    if (tankL - liters < limits.tankReserveL) return 'not enough water'
+    if (!Number.isInteger(delayMin) || delayMin < 0) return 'Value should be positive integer above 0';
+
+    // έλεγχος της διαθέσιμης ποσότητας νερού μετά την καθυστέρηση
+    if (tankL + (netLph * delayMin) / 60 - liters < limits.tankReserveL) return 'not enough water';
+
     return null;
 }
