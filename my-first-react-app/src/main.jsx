@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import { SubsystemProvider } from './hooks/useSubsystemB'
 import { BrowserRouter } from 'react-router-dom';
 import { TourProvider } from '@reactour/tour';
 
@@ -19,7 +20,7 @@ createRoot(document.getElementById('root')).render(
   <>
   <BrowserRouter>
   <TourProvider steps={steps}> 
-    <App />
+    <SubsystemProvider><App /></SubsystemProvider>
     </TourProvider>
   </BrowserRouter>
   </>,
