@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+.subB {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding: 16px;
+    background: #2f5b4a;
+    color: #f8ffb8;
+    font: 11px/1.8 'Press Start 2P', monospace;
+    text-align: center;
+}
+
+.subB img {
+    image-rendering: pixelated;
+    max-width: 100%;
+}
+
+.subB header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 600px;
+    margin: auto;
+    gap: 12px;
+}
+
+.subB h2 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    width: max-content;
+}
+
+.subB h3 {
+    margin: 24px 0 16px;
+}
+
+.subB .title {
+    display: block;
+    width: 200px;
+}
+
+.subB button,
+.subB input,
+.subB select {
+    font: inherit;
+    color: inherit;
+    background: #428f58;
+    border: 2px solid #f8ffb8;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+.subB button {
+    cursor: pointer;
+}
+
+.subB button.icon {
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+.subB .row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.subB .row .icon img {
+    width: 120px;
+}
+
+.subB .tile {
+    width: 150px;
+    min-height: 120px;
+}
+
+.subB .tile.off {
+    filter: grayscale(.8);
+}
+
+.subB .tile.danger {
+    background: #d51e3c;
+}
+
+.subB label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 12px auto;
+}
+
+.subB input {
+    width: 110px;
+    box-sizing: border-box;
+}
+
+.subB select {
+    max-width: 100%;
+}
+
+.subB [role="alert"] {
+    color: #ffb08a;
+}
+
+.subB button:focus-visible,
+.subB a:focus-visible,
+.subB input:focus-visible,
+.subB select:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.subB button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.subB p {
+    margin: 14px auto;
+    max-width: 700px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .subB {
+        padding: 12px;
+        font-size: 9px;
+    }
+    .subB .title {
+        width: 145px;
+    }
+    .subB .row {
+        gap: 14px;
+    }
+    .subB .row .icon img {
+        width: 90px;
+    }
+    .subB .tile {
+        width: 135px;
+        min-height: 100px;
+    }
+}
+
+.subB .menu-options {
+    align-items: flex-start;
+    gap: 35px;
+    margin-top: 45px;
+}
+
+.subB .menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 140px;
+    gap: 10px;
+}
+
+.subB .menu-item .icon img {
+    width: 120px;
+    display: block;
+}
+
+.subB .menu-item p {
+    margin: 5px 0;
+    font-size: 10px;
+    line-height: 1.8;
+    color: #f8ffb8;
+}
