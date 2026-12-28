@@ -38,7 +38,7 @@ const initialState = {
     //paused: false, // το σύστημα δεν είναι σε παυση
     batteryKWh: 30, //αρχική ενέργεια μπαταρίας
     tankL: 700, // αρχική ποσότητα νερού στη δεξαμενή
-    zones: { A: 45, B: 40 }, // αρχικά επίπεδα των δύο ζωνών άρδευσης (%)
+    zones: { A: 45, B: 40, C: 50 }, // αρχικά επίπεδα των δύο ζωνών άρδευσης (%)
     //schedule: null, // δεν υπάρχει προγραμματισμένη άρδευση
     loads: { lighting: true, recycling: true, rover: true },
     irrigation: null, //  δεν υπαρχει προγραμματισμένη άρδευση
@@ -115,7 +115,7 @@ function step(s) {
         dust: s.storm ? Math.min(s.dust + 0.2, 100) : s.dust, // αυξηση της σκόνης στην καταιγίδα
         batteryKWh: restrictValue(s.batteryKWh + netKW / 60, 0, limits.batteryMaxKWh), //
         tankL: restrictValue(s.tankL + waterNet / 60, 0, limits.tankMaxL), //
-        zones: { A: restrictValue(s.zones.A - 0.01, 0, 100), B: restrictValue(s.zones.B - 0.01, 0, 100) }, //
+        zones: { A: restrictValue(s.zones.A - 0.01, 0, 100), B: restrictValue(s.zones.B - 0.01, 0, 100), C: restrictValue(s.zones.C - 0.01, 0, 100) }, //
     };
     const load = s.loadJob;
     if (load && next.minute >= load.at) {
