@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+.irr {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 570px;
+    min-height: 390px;
+    margin: 1rem auto;
+    padding: 24px;
+    background: #2f5b4a;
+    color: #f8ffb8;
+    font: 12px/1.8 'Press Start 2P', monospace;
+    text-align: center;
+}
+
+.irr h3 {
+    font-size: 20px;
+}
+
+.irr img,
+.irr-zone {
+    image-rendering: pixelated;
+}
+
+.irr-zones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.irr .irr-zone {
+    box-sizing: border-box;
+    width: 142px;
+    height: 126px;
+    display: grid;
+    place-content: center;
+    background: url('../assets/ui/panel-green.png') center / 100% 100%;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    color: #f8ffb8;
+    font: 18px/1.7 'Press Start 2P', monospace;
+}
+
+.irr-detail {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.irr-fields {
+    min-width: 0;
+}
+
+.irr-fields label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.irr-fields input {
+    display: block;
+    box-sizing: border-box;
+    width: 180px;
+    max-width: 100%;
+    padding: 8px;
+    border: 0;
+    background: #428f58;
+    color: inherit;
+    font: inherit;
+}
+
+.irr-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    margin-top: 16px;
+}
+
+.irr-actions button {
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+.irr-actions img {
+    display: block;
+    width: 81px;
+}
+
+.irr button {
+    cursor: pointer;
+}
+
+.irr button:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+.irr button:focus-visible,
+.irr input:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+.irr button:disabled {
+    filter: grayscale(1);
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .irr {
+        padding: 12px;
+        font-size: 10px;
+    }
+    .irr h3 {
+        font-size: 15px;
+    }
+    .irr-detail {
+        flex-direction: column;
+        text-align: center;
+    }
+    .irr-actions {
+        gap: 50px;
+    }
+    .irr-actions img {
+        width: 65px;
+    }
+    .irr .irr-zone {
+        width: 120px;
+        height: 110px;
+    }
+}

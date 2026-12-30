@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import { useSubsystem } from '../hooks/useSubsystemB';
+import { limits, irrigationError } from '../models/SubsystemB';
+import check from '../assets/ui/check-green.png';
+import cross from '../assets/ui/x-green.png';
+import './IrrigationPanel.css';
+
+const ZONES = { A: 'Α', B: 'Β', C: 'Γ' };
+
+export default function IrrigationPanel() {
+  const { state, values, actions } = useSubsystem();
+  const [zone, setZone] = useState(null); // null: οθόνη επιλογής ζώνης
+  const [time, setTime] = useState('00:05'); // ώρες:λεπτά από τώρα
+  const [liters, setLiters] = useState('50');
+  const [confirming, setConfirming] = useState(false);
+
+  if (!zone) {
+    return (
+      <div className="irr">
+        <h3>Επιλέξτε Ζώνη:</h3>
+        <div className="irr-zones">
+          {Object.entries(ZONES).map(([key, name]) => (
+            <button key={key} className="irr-zone" onClick={() => setZone(key)}>ΖΩΝΗ<br />{name}</button>
+          ))}
+        </div>
+        {state.message && <p role="status">{state.message}</p>}
+      </div>
+    );
+  }
+
+  const [h, m] = time.split(':').map(Number);
+  const delay = time ? h * 60 + m : NaN;
+  const amount = Number(liters);
+  const error = state.irrigation
+    ? 'Υπάρχει ήδη προγραμματισμένη άρδευση.'
+    : irrigationError(amount, delay, state.tankL, values.waterNet);
+  const tankAfter = Math.round(state.tankL + (values.waterNet * delay) / 60 - amount);
+
+  const edit = (set) => (e) => { set(e.target.value); setConfirming(false); };
+
+  const accept = () => {
+    if (!confirming) return setConfirming(true);
+    actions.irrigate(zone, amount, delay);
+    setConfirming(false);
+    setZone(null);
+  };
+
+  return (
+    <div className="irr">
+      <div className="irr-detail">
+        <div className="irr-zone">ΖΩΝΗ<br />{ZONES[zone]}</div>
+        <div className="irr-fields">
+          <p>Υγρασία: {state.zones[zone].toFixed(0)}%</p>
+          <p>Διαθέσιμο νερό: {Math.max(0, Math.round(state.tankL - limits.tankReserveL))} L</p>
+          <label>Έναρξη σε (ωω:λλ)
+            <input type="time" value={time} onChange={edit(setTime)} />
+          </label>
+          <label>Ποσότητα (L)
+            <input type="number" min="1" max={limits.maxIrrigationL} value={liters} onChange={edit(setLiters)} />
+          </label>
+        </div>
+      </div>
+
+      {error && <p role="alert">{error}</p>}
+      {!error && confirming && (
+        <p role="status">{amount} L σε {delay} λεπτά. Δεξαμενή μετά: {tankAfter} L. Πατήστε ξανά ✓.</p>
+      )}
+
+      <div className="irr-actions">
+        <button aria-label={confirming ? 'Πίσω' : 'Ακύρωση'} onClick={() => (confirming ? setConfirming(false) : setZone(null))}>
+          <img src={cross} alt="" />
+        </button>
+        <button aria-label={confirming ? 'Επιβεβαίωση' : 'Προεπισκόπηση'} disabled={!!error} onClick={accept}>
+          <img src={check} alt="" />
+        </button>
+      </div>
+    </div>
+  );
+}
