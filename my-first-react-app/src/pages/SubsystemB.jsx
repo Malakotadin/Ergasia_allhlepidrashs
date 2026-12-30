@@ -5,10 +5,10 @@ import { limits, deferrable, criticalKW } from '../models/SubsystemB';
 import IrrigationPanel from '../components/IrrigationPanel';
 import title from '../assets/ui/subsystem-B-button.png';
 import home from '../assets/ui/home-green.png';
-import back from '../assets/ui/back.png';
+import back from '../assets/ui/back-green.png';
 import drop from '../assets/ui/drop.png';
-import bolt from '../assets/ui/thunderbolt-purple-light.png';
-import warning from '../assets/ui/warning-purple.png';
+import bolt from '../assets/ui/thunderbolt-green.png';
+import warning from '../assets/ui/warning-green.png';
 import check from '../assets/ui/check-green.png';
 import cross from '../assets/ui/x-green.png';
 import './SubsystemB.css';
@@ -77,26 +77,10 @@ export default function SubsystemB() {
         </button>
       </header>
 
-      {state.sensorLost && (
-        <p role="alert">
-          Απώλεια του αισθητήρα.
-          Η πρόβλεψη υποθέτει μηδενική παραγωγή.
-        </p>
-      )}
-
-      {state.leak && (
-        <p role="alert">
-          Διαρροή νερού: {values.flows.leak} L/h.
-        </p>
-      )}
-
-      {state.batteryKWh === 0 && values.forecastNetKW < 0 && (
-        <p role="alert">
-          Η μπαταρία εξαντλήθηκε.
-        </p>
-      )}
-
       {screen === 'menu' && (
+        <div className = "menu-center">
+          <h3 className="menu-title">ΚΕΝΤΡΟ ΕΛΕΓΧΟΥ</h3>
+          <div className="row menu-options"></div>
         <div className="row menu-options">
 
           <div className="menu-item">
@@ -127,6 +111,7 @@ export default function SubsystemB() {
           </div>
 
         </div>
+      </div>  
       )}
       {screen === 'water' && (
         <>
@@ -153,7 +138,7 @@ export default function SubsystemB() {
 
   
           <p>
-            Χρόνος μέχρι το :
+            Χρόνος μέχρι το reserve:
             {' '}{hours(values.waterH)}
           </p>
 
@@ -399,6 +384,27 @@ export default function SubsystemB() {
           </p>
         </>
       )}
+      <div className="warnings">
+        {state.sensorLost && (
+          <p role="alert">
+            Απώλεια του αισθητήρα.
+            Η πρόβλεψη υποθέτει μηδενική παραγωγή.
+          </p>
+        )}
+
+        {state.leak && (
+          <p role="alert">
+            Διαρροή νερού: {values.flows.leak} L/h.
+          </p>
+        )}
+
+        {state.batteryKWh === 0 && values.forecastNetKW < 0 && (
+          <p role="alert">
+            Critical: Η μπαταρία εξαντλήθηκε. Η παραγωγή δεν καλύπτει
+            την κατανάλωση.
+          </p>
+        )}
+      </div>
     </main>
   );
 }

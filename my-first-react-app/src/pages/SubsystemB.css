@@ -7,8 +7,10 @@
     overflow-x: hidden;
     box-sizing: border-box;
     padding: 16px;
-    background: #2f5b4a;
-    color: #f8ffb8;
+    background-image: url(../assets/ui/bckg-zoneB.png);
+    background-color: #2f5b4a;
+    color: #ffffff;
+    text-shadow: -2px -2px 0 #082138, 0 -2px 0 #082138, 2px -2px 0 #082138, -2px 0 0 #082138, 2px 0 0 #082138, -2px 2px 0 #082138, 0 2px 0 #082138, 2px 2px 0 #082138;
     font: 11px/1.8 'Press Start 2P', monospace;
     text-align: center;
 }
@@ -49,7 +51,7 @@
 .subB select {
     font: inherit;
     color: inherit;
-    background: #428f58;
+    background: #143c4c;
     border: 2px solid #f8ffb8;
     border-radius: 4px;
     padding: 8px;
@@ -79,8 +81,8 @@
 }
 
 .subB .tile {
-    width: 150px;
-    min-height: 120px;
+    width: 180px;
+    min-height: 130px;
 }
 
 .subB .tile.off {
@@ -176,5 +178,93 @@
     margin: 5px 0;
     font-size: 10px;
     line-height: 1.8;
-    color: #f8ffb8;
+    color: #ffffff;
+}
+
+@media (min-width: 481px) {
+    .subB {
+        display: flex;
+        flex-direction: column;
+        font-size: clamp(11px, 1.1vw, 16px);
+    }
+    .subB header {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .subB .title {
+        width: clamp(200px, 12vw, 340px);
+    }
+    .subB .menu-options {
+        margin: auto 0;
+        gap: clamp(35px, 7vw, 120px);
+    }
+    .subB .menu-item {
+        width: clamp(140px, 16vw, 240px);
+    }
+    .subB .menu-item .icon img {
+        width: clamp(120px, 13vw, 200px);
+    }
+    .subB .menu-item p {
+        font-size: 1em;
+    }
+}
+
+
+/* .subB {
+    text-shadow: -1px -1px 0 #082138, 1px -1px 0 #082138, -1px 1px 0 #082138, 1px 1px 0 #082138, 0 3px 0 #082138;
+} */
+
+.subB p {
+    background: rgba(8, 33, 56, 0.85);
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+.subB .menu-item .icon img {
+    aspect-ratio: 8 / 7;
+    object-fit: fill;
+}
+
+.subB .menu-center {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+}
+
+.subB .menu-center .menu-title {
+    margin: 0 0 24px;
+}
+
+.subB .menu-center .menu-options {
+    margin: 0;
+}
+
+@media (max-height: 500px),
+(max-width: 480px) {
+    .subB .menu-center {
+        position: static;
+        transform: none;
+    }
+}
+
+.subB {
+    min-height: 100vh;
+}
+
+.subB .warnings {
+    margin-top: auto;
+    width: 100%;
+    padding-top: 20px;
+}
+
+.subB .warnings p {
+    color: #ffb08a;
+    background: rgba(8, 33, 56, 0.9);
+    border: 2px solid #ffb08a;
+    padding: 10px;
+    margin: 8px auto;
+    max-width: 700px;
 }
