@@ -140,7 +140,7 @@ function step(s) {
 
     if (next.batteryKWh === 0 && netKW < 0 && Object.values(next.loads).some(Boolean)) {
         next.loads = applyLoad(next.loads, 'all', false);
-        next.message = 'αδεια μπαταρία';
+        //next.message = 'αδεια μπαταρία';
     }
     return next;
 }
