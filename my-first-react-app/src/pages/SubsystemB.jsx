@@ -11,6 +11,7 @@ import bolt from '../assets/ui/thunderbolt-green.png';
 import warning from '../assets/ui/warning-green.png';
 import check from '../assets/ui/check-green.png';
 import cross from '../assets/ui/x-green.png';
+import {useRoles, roles} from '../hooks/useRoles';
 import './SubsystemB.css';
 
 const Icon = ({ src, label, ...props }) => (
@@ -21,6 +22,9 @@ const Icon = ({ src, label, ...props }) => (
 
 export default function SubsystemB() {
   const { state, values, actions, preview: previewLoads } = useSubsystem();
+
+  const {owner, canControl} = useRoles();
+  const locked = !canControl('B');
 
   const [screen, setScreen] = useState('menu');
 
@@ -55,6 +59,7 @@ export default function SubsystemB() {
     setDelay('0');
   };
 
+
   return (
     <main className="subB">
 
@@ -76,6 +81,8 @@ export default function SubsystemB() {
           ?
         </button>
       </header>
+
+      {locked && <p role="status">Μόνο προβολή, Τον έλεγχο έχει ο {roles[owner.B]}.</p>}
 
       {screen === 'menu' && (
         <div className = "menu-center">
@@ -217,7 +224,7 @@ export default function SubsystemB() {
               <button
                 key={key}
                 className={state.loads[key] ? 'tile' : 'tile off'}
-                disabled={!!state.loadJob}
+                disabled={!!state.loadJob || locked}
                 onClick={() => {
                   setPick({
                     key,
@@ -292,7 +299,7 @@ export default function SubsystemB() {
                 <Icon
                   src={check}
                   label="Επιβεβαίωση"
-                  disabled={!waitOk || !!state.loadJob}
+                  disabled={!waitOk || !!state.loadJob || locked}
                   onClick={() => {
                     actions.scheduleLoad(pick.key, pick.on, wait);
                     setPick(null);
@@ -309,7 +316,7 @@ export default function SubsystemB() {
               {' '}{loadName(state.loadJob.key)},
               στο λεπτό {state.loadJob.at}{' '}
 
-              <button onClick={() => actions.cancel('loadJob')}>
+              <button disabled={locked} onClick={() => actions.cancel('loadJob')}>
                 Ακύρωση εντολής
               </button>
             </p>

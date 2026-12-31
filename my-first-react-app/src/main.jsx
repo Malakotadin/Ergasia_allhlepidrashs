@@ -5,6 +5,7 @@ import App from './App.jsx'
 import { SubsystemProvider } from './hooks/useSubsystemB';
 import { BrowserRouter } from 'react-router-dom';
 import { TourProvider } from '@reactour/tour';
+import { RoleProvider } from './hooks/useRoles.js';
 
 const steps=[
   {
@@ -21,7 +22,9 @@ createRoot(document.getElementById('root')).render(
   <BrowserRouter>
   <TourProvider steps={steps}> 
     <SubsystemProvider>
-      <App />
+      <RoleProvider>
+        <App />
+      </RoleProvider>
     </SubsystemProvider>
     </TourProvider>
   </BrowserRouter>

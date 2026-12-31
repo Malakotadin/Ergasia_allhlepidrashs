@@ -3,6 +3,7 @@ import { useSubsystem } from '../hooks/useSubsystemB';
 import { limits, irrigationError } from '../models/SubsystemB';
 import check from '../assets/ui/check-green.png';
 import cross from '../assets/ui/x-green.png';
+import {useRoles} from '../hooks/useRoles';
 import './IrrigationPanel.css';
 
 const ZONES = { A: 'Α', B: 'Β', C: 'Γ' };
@@ -13,12 +14,14 @@ export default function IrrigationPanel() {
   const [time, setTime] = useState('00:05'); // ώρες:λεπτά από τώρα
   const [liters, setLiters] = useState('50');
   const [confirming, setConfirming] = useState(false);
+  const {canControl} = useRoles();
+  const locked = !canControl('B');
   const pending = state.irrigation && (
     <p>
       Εκκρεμεί: ζώνη {ZONES[state.irrigation.zone]},
       {' '}{state.irrigation.liters} L,
       στο λεπτό {state.irrigation.at}{' '}
-      <button className="irr-cancel" onClick={() => actions.cancel('irrigation')}>
+      <button className="irr-cancel" disabled={locked} onClick={() => actions.cancel('irrigation')}>
         Ακύρωση άρδευσης
       </button>
     </p>
@@ -80,7 +83,7 @@ export default function IrrigationPanel() {
         <button aria-label={confirming ? 'Πίσω' : 'Ακύρωση'} onClick={() => (confirming ? setConfirming(false) : setZone(null))}>
           <img src={cross} alt="" />
         </button>
-        <button aria-label={confirming ? 'Επιβεβαίωση' : 'Προεπισκόπηση'} disabled={!!error} onClick={accept}>
+        <button aria-label={confirming ? 'Επιβεβαίωση' : 'Προεπισκόπηση'} disabled={!!error || locked} onClick={accept}>
           <img src={check} alt="" />
         </button>
       </div>
