@@ -114,50 +114,7 @@ export default function SubsystemB() {
       </div>  
       )}
       {screen === 'water' && (
-        <>
-          <h3>ΝΕΡΟ</h3>
-
-          <p>
-            Θερμοκήπιο: {values.ghTemp} °C,
-            υγρασία αέρα {values.ghHum}%
-          </p>
-
-          <p>
-            Δεξαμενή: {Math.round(state.tankL)} L
-            (Reserve {limits.tankReserveL} L)
-          </p>
-
-  
-          <p>
-            Ροές (L/h):
-            εισροή {values.flows.inflow},
-            ανακύκλωση {values.flows.recycled},
-            κατανάλωση {values.flows.consumption},
-            διαρροή {values.flows.leak}
-          </p>
-
-  
-          <p>
-            Χρόνος μέχρι το reserve:
-            {' '}{hours(values.waterH)}
-          </p>
-
-          <h3>ΥΓΡΑΣΙΑ ΕΔΑΦΟΥΣ</h3>
-
-          <p>
-            Ζώνη Α: {state.zones.A.toFixed(0)}%
-          </p>
-
-          <p>
-            Ζώνη Β: {state.zones.B.toFixed(0)}%
-          </p>
-
-          {state.zones.C !== undefined && (
-            <p>
-              Ζώνη Γ: {state.zones.C.toFixed(0)}%
-            </p>
-          )}
-
+         <>
           <h3>ΑΡΔΕΥΣΗ</h3>
 
           <IrrigationPanel />
@@ -172,7 +129,49 @@ export default function SubsystemB() {
                 Ακύρωση άρδευσης
               </button>
             </p>
-          )} 
+          )}
+          <div className="water-soil-container">
+
+          <section className="water-section">
+            <h3>ΝΕΡΟ</h3>
+
+            <p>
+              Θερμοκήπιο: {values.ghTemp} °C,
+              υγρασία αέρα {values.ghHum}%
+            </p>
+
+            <p>
+              Δεξαμενή: {Math.round(state.tankL)} L
+              (Reserve {limits.tankReserveL} L)
+            </p>
+
+            <p>
+              Ροές (L/h):
+              εισροή {values.flows.inflow},
+              ανακύκλωση {values.flows.recycled},
+              κατανάλωση {values.flows.consumption},
+              διαρροή {values.flows.leak}
+            </p>
+
+            <p>
+              Χρόνος μέχρι το reserve:
+              {' '}{hours(values.waterH)}
+            </p>
+          </section>
+
+          <section className="soil-section">
+            <h3>ΥΓΡΑΣΙΑ ΕΔΑΦΟΥΣ</h3>
+
+            <p>Ζώνη Α: {state.zones.A.toFixed(0)}%</p>
+
+            <p>Ζώνη Β: {state.zones.B.toFixed(0)}%</p>
+
+            {state.zones.C !== undefined && (
+              <p>Ζώνη Γ: {state.zones.C.toFixed(0)}%</p>
+            )}
+          </section>
+
+        </div>
         </>
       )}
       {screen === 'energy' && (

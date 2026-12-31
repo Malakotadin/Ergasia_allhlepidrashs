@@ -136,3 +136,65 @@
         height: 110px;
     }
 }
+
+.irr {
+    width: 100%;
+    max-width: 900px;
+    min-height: 520px;
+    padding: 36px;
+    font-size: 14px;
+}
+
+.irr .irr-zone {
+    width: 190px;
+    height: 165px;
+    font-size: 22px;
+}
+
+.irr-zones {
+    gap: 35px;
+    margin: 35px 0;
+}
+
+.irr-fields input {
+    width: 250px;
+    padding: 14px;
+    font-size: 16px;
+}
+
+.irr-actions img {
+    width: 100px;
+}
+
+.irr-actions {
+    gap: 100px;
+    margin-top: 30px;
+}
+
+.irr h3 {
+    font-size: 24px;
+}
+
+@media (max-width: 480px) {
+    .irr {
+        width: 100%;
+        padding: 18px;
+        font-size: 10px;
+    }
+    .irr .irr-zone {
+        width: 120px;
+        height: 110px;
+        font-size: 15px;
+    }
+    .irr-fields input {
+        width: 100%;
+        max-width: 220px;
+        font-size: 12px;
+    }
+    .irr-actions {
+        gap: 50px;
+    }
+    .irr-actions img {
+        width: 70px;
+    }
+}
