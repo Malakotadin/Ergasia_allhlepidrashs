@@ -384,6 +384,27 @@ export default function SubsystemB() {
         </>
       )}
       <div className="warnings">
+        {state.storm && (
+          <p role="alert">
+            Καταιγίδα σκόνης:
+            {state.sensorLost
+              ? ' η ακτινοβολία και η παραγωγή είναι άγνωστες.'
+              : ` ακτινοβολία ${values.G} W/m², παραγωγή ${values.pvKW.toFixed(1)} kW.`}
+            {' '}Θέρμανση: {values.heatingKW.toFixed(1)} kW.
+            Εξετάστε την παύση αναβλητών φορτίων.
+          </p>
+        )}
+        {state.tankL === 0 ? (
+          <p role="alert">
+            Critical: Η δεξαμενή άδειασε. Δεν υπάρχει νερό.
+            Ελέγξτε την ανακύκλωση και τυχόν διαρροή.
+          </p>
+        ) : state.tankL <= limits.tankReserveL && (
+          <p role="alert">
+            Προσοχή: Το νερό έφτασε στο απόθεμα ασφαλείας
+            ({Math.round(state.tankL)} L). Η άρδευση δεν είναι διαθέσιμη.
+          </p>
+        )}
         {state.sensorLost && (
           <p role="alert">
             Απώλεια του αισθητήρα.
