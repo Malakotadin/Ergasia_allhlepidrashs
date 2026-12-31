@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+.home {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 24px 16px;
+    background: #754;
+    color: #ffffff;
+    font: 11px/1.8 'Press Start 2P', monospace;
+    text-align: center;
+}
+
+.home h1 {
+    font-size: 2.5em;
+    color: #f8ffb8;
+}
+
+.home select {
+    display: inline-block;
+    max-width: 100%;
+    padding: 8px;
+    font: inherit;
+    color: #ffffff;
+    background: #6a4141;
+    border: 2px solid #f8ffb8;
+    border-radius: 4px;
+}
+
+.home-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.home-alerts {
+    max-width: 700px;
+    margin: 0 auto;
+    border: 2px solid #f8ffb8;
+    background: #c77640;
+    border-radius: 4px;
+}
+
+.home-alerts.active {
+    border-color: #63321c;
+    color: #ffffff;
+}
+
+.home-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+    margin: 40px 0;
+}
+
+.home-grid section {
+    width: min(260px, 100%);
+}
+
+.home-grid label {
+    display: grid;
+    gap: 8px;
+}
+
+.home-grid select {
+    width: 100%;
+}
+
+.home :focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.home a.home-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: #f8ffb8;
+}
+
+.home-button img {
+    width: 220px;
+    max-width: 100%;
+    image-rendering: pixelated;
+}
+
+.home a.home-button:hover img {
+    filter: brightness(1.15);
+}
+
+.home {
+    position: relative;
+}
+
+.home .home-help {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 8px 12px;
+    font: inherit;
+    color: #ffffff;
+    background: #c77640;
+    border: 2px solid #f8ffb8;
+    border-radius: 4px;
+}
+
+.home {
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+}
