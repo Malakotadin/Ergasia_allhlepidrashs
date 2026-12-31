@@ -242,8 +242,9 @@ export default function SubsystemB() {
                 {state.loads[key] ? `${d.kW} kW` : 'σε παύση'}
               </button>
             ))}
-          </div>
 
+          </div>
+          {state.message && <p role="status">{state.message}</p>}
 
           {pick && after && (
             <>

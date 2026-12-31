@@ -23,7 +23,7 @@ export default function IrrigationPanel() {
             <button key={key} className="irr-zone" onClick={() => setZone(key)}>ΖΩΝΗ<br />{name}</button>
           ))}
         </div>
-        {state.message && <p role="status">{state.message}</p>}
+        {state.waterMessage && <p role="status">{state.waterMessage}</p>}
       </div>
     );
   }
