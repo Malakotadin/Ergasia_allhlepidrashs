@@ -45,7 +45,7 @@ export default function SubsystemB() {
   );
 
   const loadName = (key) => (
-    key === 'all' ? 'όλα τα deferrables' : deferrable[key].name
+    key === 'all' ? 'όλα τα αναβλητά φορτία' : deferrable[key].name
   );
 
   // Navigate between screens and reset pending previews
@@ -172,7 +172,7 @@ export default function SubsystemB() {
                 Ακύρωση άρδευσης
               </button>
             </p>
-          )}
+          )} 
         </>
       )}
       {screen === 'energy' && (
@@ -223,7 +223,7 @@ export default function SubsystemB() {
                 : `Έλλειμμα. Αυτονομία για περίπου ${values.autonomyH.toFixed(1)} ώρες.`}
           </p>
 
-          <h3>DEFERRABLE LOADS</h3>
+          <h3>ΑΝΑΒΛΗΤΑ ΦΟΡΤΙΑ</h3>
 
           <div className="row">
             {Object.entries(deferrable).map(([key, d]) => (

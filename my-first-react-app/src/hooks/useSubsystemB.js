@@ -121,7 +121,7 @@ function step(s) {
     if (load && next.minute >= load.at) {
         next.loads = applyLoad(next.loads, load.key, load.on);
         next.loadJob = null;
-        next.message = 'applied'
+        next.message = `Η προγραμματισμένη αλλαγή στο φορτίο ${load.key} εφαρμόστηκε με επιτυχία.`;
     }
 
     const job = s.irrigation;
