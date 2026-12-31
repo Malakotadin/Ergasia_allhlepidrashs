@@ -54,7 +54,7 @@
     background: #143c4c;
     border: 2px solid #f8ffb8;
     border-radius: 4px;
-    padding: 8px;
+    padding: 8px 12px;
 }
 
 .subB button {
@@ -105,6 +105,8 @@
 .subB input {
     width: 120px;
     box-sizing: border-box;
+    width: 180px;
+    text-align: center;
 }
 
 .subB select {

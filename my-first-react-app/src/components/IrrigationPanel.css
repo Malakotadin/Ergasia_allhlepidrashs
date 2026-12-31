@@ -42,6 +42,7 @@
     padding: 0;
     color: #f8ffb8;
     font: 18px/1.7 'Press Start 2P', monospace;
+    text-shadow: -2px -2px 0 #082138, 0 -2px 0 #082138, 2px -2px 0 #082138, -2px 0 0 #082138, 2px 0 0 #082138, -2px 2px 0 #082138, 0 2px 0 #082138, 2px 2px 0 #082138;
 }
 
 .irr-detail {
