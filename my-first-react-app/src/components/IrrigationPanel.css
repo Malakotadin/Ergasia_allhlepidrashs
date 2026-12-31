@@ -198,3 +198,8 @@
         width: 70px;
     }
 }
+
+.irr .irr-cancel {
+    display: block;
+    margin: 12px auto 0;
+}

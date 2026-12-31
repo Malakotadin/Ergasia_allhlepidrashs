@@ -13,7 +13,16 @@ export default function IrrigationPanel() {
   const [time, setTime] = useState('00:05'); // ώρες:λεπτά από τώρα
   const [liters, setLiters] = useState('50');
   const [confirming, setConfirming] = useState(false);
-
+  const pending = state.irrigation && (
+    <p>
+      Εκκρεμεί: ζώνη {ZONES[state.irrigation.zone]},
+      {' '}{state.irrigation.liters} L,
+      στο λεπτό {state.irrigation.at}{' '}
+      <button className="irr-cancel" onClick={() => actions.cancel('irrigation')}>
+        Ακύρωση άρδευσης
+      </button>
+    </p>
+  );
   if (!zone) {
     return (
       <div className="irr">
@@ -24,6 +33,7 @@ export default function IrrigationPanel() {
           ))}
         </div>
         {state.waterMessage && <p role="status">{state.waterMessage}</p>}
+        {pending}
       </div>
     );
   }
@@ -60,7 +70,7 @@ export default function IrrigationPanel() {
           </label>
         </div>
       </div>
-
+      {pending}
       {error && <p role="alert">{error}</p>}
       {!error && confirming && (
         <p role="status">{amount} L σε {delay} λεπτά. Δεξαμενή μετά: {tankAfter} L. Πατήστε ξανά ✓.</p>

@@ -118,18 +118,6 @@ export default function SubsystemB() {
           <h3>ΑΡΔΕΥΣΗ</h3>
 
           <IrrigationPanel />
-
-          {state.irrigation && (
-            <p>
-              Εκκρεμεί: ζώνη {state.irrigation.zone},
-              {' '}{state.irrigation.liters} L,
-              στο λεπτό {state.irrigation.at}{' '}
-
-              <button onClick={() => actions.cancel('irrigation')}>
-                Ακύρωση άρδευσης
-              </button>
-            </p>
-          )}
           <div className="water-soil-container">
 
           <section className="water-section">
