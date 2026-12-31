@@ -98,7 +98,7 @@ export function irrigationError(liters, delayMin, tankL, netLph = 0) {
     if (!Number.isInteger(delayMin) || delayMin < 0) return 'Value should be positive integer above 0';
 
     // έλεγχος της διαθέσιμης ποσότητας νερού μετά την καθυστέρηση
-    if (tankL + (netLph * delayMin) / 60 - liters < limits.tankReserveL) return 'not enough water';
+    if (tankL + (netLph * delayMin) / 60 - liters < limits.tankReserveL) return 'Δεν υπάρχει αρκετό νερό';
 
     return null;
 }

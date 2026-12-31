@@ -36,14 +36,15 @@ const initialState = {
     sensorLost: false, // ο αισθητηρας λειτουργει
     dust: 5, // arxiko pososto skonis
     //paused: false, // το σύστημα δεν είναι σε παυση
-    batteryKWh: 30, //αρχική ενέργεια μπαταρίας
-    tankL: 700, // αρχική ποσότητα νερού στη δεξαμενή
+    batteryKWh: 100, //αρχική ενέργεια μπαταρίας
+    tankL: 1000, // αρχική ποσότητα νερού στη δεξαμενή
     zones: { A: 45, B: 40, C: 50 }, // αρχικά επίπεδα των δύο ζωνών άρδευσης (%)
     //schedule: null, // δεν υπάρχει προγραμματισμένη άρδευση
     loads: { lighting: true, recycling: true, rover: true },
     irrigation: null, //  δεν υπαρχει προγραμματισμένη άρδευση
     loadJob: null, // δεν υπαρχει προγραμματισμένη αλλαγή φορτίου
     message: '', // μηνυμα προς τον χρηστη
+    waterMessage: '', //μηνυμα προς τον χρήστη οσον αφορά την αρδευση
 
 };
 
@@ -121,7 +122,7 @@ function step(s) {
     if (load && next.minute >= load.at) {
         next.loads = applyLoad(next.loads, load.key, load.on);
         next.loadJob = null;
-        next.message = 'applied'
+        next.message = `Η προγραμματισμένη αλλαγή στο φορτίο ${load.key} εφαρμόστηκε με επιτυχία.`;
     }
 
     const job = s.irrigation;
@@ -129,11 +130,11 @@ function step(s) {
     if (job && next.minute >= job.at) {
         next.irrigation = null;
         if (irrigationError(job.liters, 0, next.tankL)) {
-            next.message = 'Η άρδευση της ζώνης απέτυχε, δεν υπάρχει αρκετό νερό'
+            next.waterMessage = 'Η άρδευση της ζώνης απέτυχε, δεν υπάρχει αρκετό νερό'
         } else {
             next.tankL -= job.liters;
             next.zones[job.zone] = restrictValue(next.zones[job.zone] + job.liters * 0.2, 0, 100);
-            next.message = 'Η άρδευση της ζώνης ολοκληρώθηκε'
+            next.waterMessage = 'Η άρδευση της ζώνης ολοκληρώθηκε'
         }
     }
 
@@ -159,12 +160,13 @@ export function SubsystemProvider({ children }) {
     const actions = {
         toggle: (key) => setState((s) => ({...s, [key]: !s[key] })),
         irrigate: (zone, liters, delay) =>
-            set({ irrigation: { zone, liters, at: state.minute + delay }, message: `Προγραμματίστηκε άρδευση στη ζώνη ${zone}.` }),
+            set({ irrigation: { zone, liters, at: state.minute + delay }, waterMessage: `Προγραμματίστηκε άρδευση στη ζώνη ${zone}.` }),
         scheduleLoad: (key, on, delay) =>
             set({ loadJob: { key, on, at: state.minute + delay }, message: 'προγραμματίστηκε.' }),
         cancel: (job) => set({
             [job]: null,
-            message: 'Ο προγραμματισμός ακυρώθηκε.'
+            [job === 'irrigation' ? 'waterMessage' : 'message']: 'Ο προγραμματισμός ακυρώθηκε.'
+
         }),
     };
     const value = { state, values: derive(state), preview: (loads) => derive(state, loads), actions };

@@ -45,7 +45,7 @@ export default function SubsystemB() {
   );
 
   const loadName = (key) => (
-    key === 'all' ? 'όλα τα deferrables' : deferrable[key].name
+    key === 'all' ? 'όλα τα αναβλητά φορτία' : deferrable[key].name
   );
 
   // Navigate between screens and reset pending previews
@@ -114,65 +114,52 @@ export default function SubsystemB() {
       </div>  
       )}
       {screen === 'water' && (
-        <>
-          <h3>ΝΕΡΟ</h3>
-
-          <p>
-            Θερμοκήπιο: {values.ghTemp} °C,
-            υγρασία αέρα {values.ghHum}%
-          </p>
-
-          <p>
-            Δεξαμενή: {Math.round(state.tankL)} L
-            (Reserve {limits.tankReserveL} L)
-          </p>
-
-  
-          <p>
-            Ροές (L/h):
-            εισροή {values.flows.inflow},
-            ανακύκλωση {values.flows.recycled},
-            κατανάλωση {values.flows.consumption},
-            διαρροή {values.flows.leak}
-          </p>
-
-  
-          <p>
-            Χρόνος μέχρι το reserve:
-            {' '}{hours(values.waterH)}
-          </p>
-
-          <h3>ΥΓΡΑΣΙΑ ΕΔΑΦΟΥΣ</h3>
-
-          <p>
-            Ζώνη Α: {state.zones.A.toFixed(0)}%
-          </p>
-
-          <p>
-            Ζώνη Β: {state.zones.B.toFixed(0)}%
-          </p>
-
-          {state.zones.C !== undefined && (
-            <p>
-              Ζώνη Γ: {state.zones.C.toFixed(0)}%
-            </p>
-          )}
-
+         <>
           <h3>ΑΡΔΕΥΣΗ</h3>
 
           <IrrigationPanel />
+          <div className="water-soil-container">
 
-          {state.irrigation && (
+          <section className="water-section">
+            <h3>ΝΕΡΟ</h3>
+
             <p>
-              Εκκρεμεί: ζώνη {state.irrigation.zone},
-              {' '}{state.irrigation.liters} L,
-              στο λεπτό {state.irrigation.at}{' '}
-
-              <button onClick={() => actions.cancel('irrigation')}>
-                Ακύρωση άρδευσης
-              </button>
+              Θερμοκήπιο: {values.ghTemp} °C,
+              υγρασία αέρα {values.ghHum}%
             </p>
-          )}
+
+            <p>
+              Δεξαμενή: {Math.round(state.tankL)} L
+              (Reserve {limits.tankReserveL} L)
+            </p>
+
+            <p>
+              Ροές (L/h):
+              εισροή {values.flows.inflow},
+              ανακύκλωση {values.flows.recycled},
+              κατανάλωση {values.flows.consumption},
+              διαρροή {values.flows.leak}
+            </p>
+
+            <p>
+              Χρόνος μέχρι το reserve:
+              {' '}{hours(values.waterH)}
+            </p>
+          </section>
+
+          <section className="soil-section">
+            <h3>ΥΓΡΑΣΙΑ ΕΔΑΦΟΥΣ</h3>
+
+            <p>Ζώνη Α: {state.zones.A.toFixed(0)}%</p>
+
+            <p>Ζώνη Β: {state.zones.B.toFixed(0)}%</p>
+
+            {state.zones.C !== undefined && (
+              <p>Ζώνη Γ: {state.zones.C.toFixed(0)}%</p>
+            )}
+          </section>
+
+        </div>
         </>
       )}
       {screen === 'energy' && (
@@ -223,7 +210,7 @@ export default function SubsystemB() {
                 : `Έλλειμμα. Αυτονομία για περίπου ${values.autonomyH.toFixed(1)} ώρες.`}
           </p>
 
-          <h3>DEFERRABLE LOADS</h3>
+          <h3>ΑΝΑΒΛΗΤΑ ΦΟΡΤΙΑ</h3>
 
           <div className="row">
             {Object.entries(deferrable).map(([key, d]) => (
@@ -243,8 +230,9 @@ export default function SubsystemB() {
                 {state.loads[key] ? `${d.kW} kW` : 'σε παύση'}
               </button>
             ))}
-          </div>
 
+          </div>
+          {state.message && <p role="status">{state.message}</p>}
 
           {pick && after && (
             <>
@@ -385,6 +373,27 @@ export default function SubsystemB() {
         </>
       )}
       <div className="warnings">
+        {state.storm && (
+          <p role="alert">
+            Καταιγίδα σκόνης:
+            {state.sensorLost
+              ? ' η ακτινοβολία και η παραγωγή είναι άγνωστες.'
+              : ` ακτινοβολία ${values.G} W/m², παραγωγή ${values.pvKW.toFixed(1)} kW.`}
+            {' '}Θέρμανση: {values.heatingKW.toFixed(1)} kW.
+            Εξετάστε την παύση αναβλητών φορτίων.
+          </p>
+        )}
+        {state.tankL === 0 ? (
+          <p role="alert">
+            Critical: Η δεξαμενή άδειασε. Δεν υπάρχει νερό.
+            Ελέγξτε την ανακύκλωση και τυχόν διαρροή.
+          </p>
+        ) : state.tankL <= limits.tankReserveL && (
+          <p role="alert">
+            Προσοχή: Το νερό έφτασε στο απόθεμα ασφαλείας
+            ({Math.round(state.tankL)} L). Η άρδευση δεν είναι διαθέσιμη.
+          </p>
+        )}
         {state.sensorLost && (
           <p role="alert">
             Απώλεια του αισθητήρα.
