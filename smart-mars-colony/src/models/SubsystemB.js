@@ -3,7 +3,7 @@
 // random numbers
 // TODO: add citations?
 export const limits = {
-    batteryMaxKWh: 69, // usable capacity
+    batteryMaxKWh: 100, // usable capacity
     tankMaxL: 1000,
     tankReserveL: 250, // νερό που δεν χρησιμοποιείται για την αρδευση
     maxIrrigationL: 200, // μεγιστη ποσότητα ανα πρόγραμμα

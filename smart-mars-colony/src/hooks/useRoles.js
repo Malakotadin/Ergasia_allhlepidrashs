@@ -14,7 +14,7 @@ export const roles = {
 const mainRole = { A: 'life', B: 'resources', C: 'missions' };
 const Context = createContext(null);
 export function RoleProvider({ children }) {
-    const [role, setRole] = useState('resource');
+    const [role, setRole] = useState('resources');
     const [owner, setOwner] = useState({
         A: 'life',
         B: 'resources',
