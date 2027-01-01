@@ -87,7 +87,7 @@ export default function SubsystemB() {
         </button>
       </header>
 
-      <ControlSwitch sub="B" />
+      {screen !== 'help' && <ControlSwitch sub="B" />}
 
       {screen === 'menu' && (
         <div className = "menu-center">
@@ -384,6 +384,7 @@ export default function SubsystemB() {
           </p>
         </>
       )}
+      {screen !== 'help' && (
       <div className="warnings">
         {state.storm && (
           <p role="alert">
@@ -425,7 +426,10 @@ export default function SubsystemB() {
             την κατανάλωση.
           </p>
         )}
+        
       </div>
+      )}
     </main>
   );
+  
 }
