@@ -29,6 +29,8 @@ export default function SubsystemB() {
 
   const [screen, setScreen] = useState('menu');
 
+  const [controlHelp, setControlHelp] = useState(false);
+
   // Load selection and scheduling
   const [pick, setPick] = useState(null); // { key, on }
   const [delay, setDelay] = useState('0');
@@ -362,7 +364,39 @@ export default function SubsystemB() {
         <>
           <h3>ΒΟΗΘΕΙΑ</h3>
 
-          <p>
+          <div>
+            <p
+              className="subB-help-toggle"
+              onClick={() => setControlHelp(!controlHelp)}
+              aria-expanded={controlHelp}
+              role="button"
+              tabIndex={0}
+            >
+              Καθορισμός του ποιος έχει τη δυνατότητα εκτέλεσης εντολών στο υποσύστημα.
+              <span>{controlHelp ? ' ⮝' : ' ⮟'}</span>
+            </p>
+
+            {controlHelp && (
+              <>
+                <p>
+                  Όταν έχετε τον έλεγχο, εμφανίζεται η επιλογή «Δώσε τον έλεγχο στον συντονιστή», ώστε να μεταβιβάσετε τον έλεγχο.
+                </p>
+
+                <p>
+                  Όταν δεν έχετε τον έλεγχο, εμφανίζεται η ένδειξη «Μόνο προβολή» και αναφέρεται ποιος έχει τον έλεγχο.
+                </p>
+
+                <p>
+                  Ο συντονιστής μπορεί να επιλέξει «Ανάληψη ελέγχου» για να αναλάβει τον έλεγχο του υποσυστήματος.
+                </p>
+
+                <p>
+                  Όταν ο συντονιστής έχει ήδη τον έλεγχο, μπορεί να επιλέξει «Επιστροφή ελέγχου» για να τον επιστρέψει στον υπεύθυνο πόρων.
+                </p>
+              </>
+            )}
+          </div>
+                    <p>
             Σταγόνα: διαχείριση νερού και άρδευση.
           </p>
 
