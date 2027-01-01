@@ -6,12 +6,12 @@ import {
 } from 'react';
 
 export const roles = {
-    life: 'Υπεύθυνος υποστήριξη ζωής',
+    life: 'Υπεύθυνος υποστήριξης ζωής',
     resources: 'Υπεύθυνος πόρων',
     missions: 'Υπεύθυνος αποστολών',
     coordinator: 'Συντονιστής αποικίας',
 };
-const mainRole = { A: 'life', B: 'resources', C: 'missions' };
+export const mainRole = { A: 'life', B: 'resources', C: 'missions' };
 const Context = createContext(null);
 export function RoleProvider({ children }) {
     const [role, setRole] = useState('resources');
@@ -20,15 +20,22 @@ export function RoleProvider({ children }) {
         B: 'resources',
         C: 'missions'
     });
-    const canControl = (sub) =>
-        role === 'coordinator' || role === mainRole[sub] || owner[sub] === role;
+
+
+    const canControl = (sub) => owner[sub] === role;
+
+    const canTransfer = (sub, to) => {
+        if (to !== 'coordinator' && to !== mainRole[sub]) return false;
+        if (to === owner[sub]) return false;
+        return role === "coordinator" || (role === mainRole[sub] && owner[sub] === role);
+    }
     const transfer = (sub, to) => {
-        if (canControl(sub) || role === 'coordinator') {
+        if (canTransfer(sub, to)) {
             setOwner((o) => ({...o, [sub]: to }));
         }
     };
 
-    const value = { role, setRole, owner, canControl, transfer };
+    const value = { role, setRole, owner, canControl, canTransfer, transfer };
     return createElement(Context.Provider, { value }, children);
 }
 

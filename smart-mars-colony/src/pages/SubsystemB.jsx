@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useSubsystem, applyLoad } from '../hooks/useSubsystemB';
 import { limits, deferrable, criticalKW } from '../models/SubsystemB';
 import IrrigationPanel from '../components/IrrigationPanel';
+import ControlSwitch from '../components/ControlSwitch';
 import title from '../assets/ui/subsystem-B-button.png';
 import home from '../assets/ui/home-green.png';
 import back from '../assets/ui/back-green.png';
@@ -11,7 +12,7 @@ import bolt from '../assets/ui/thunderbolt-green.png';
 import warning from '../assets/ui/warning-green.png';
 import check from '../assets/ui/check-green.png';
 import cross from '../assets/ui/x-green.png';
-import {useRoles, roles} from '../hooks/useRoles';
+import {useRoles} from '../hooks/useRoles';
 import './SubsystemB.css';
 
 const Icon = ({ src, label, ...props }) => (
@@ -23,7 +24,7 @@ const Icon = ({ src, label, ...props }) => (
 export default function SubsystemB() {
   const { state, values, actions, preview: previewLoads } = useSubsystem();
 
-  const {owner, canControl} = useRoles();
+  const {canControl} = useRoles();
   const locked = !canControl('B');
 
   const [screen, setScreen] = useState('menu');
@@ -82,7 +83,7 @@ export default function SubsystemB() {
         </button>
       </header>
 
-      {locked && <p role="status">Μόνο προβολή, Τον έλεγχο έχει ο {roles[owner.B]}.</p>}
+      <ControlSwitch sub="B" />
 
       {screen === 'menu' && (
         <div className = "menu-center">

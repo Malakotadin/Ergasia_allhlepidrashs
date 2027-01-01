@@ -229,8 +229,8 @@
 }
 
 .subB .menu-center {
-    position: absolute;
-    top: 50%;
+    position: relative;
+    top: 25%;
     left: 0;
     right: 0;
     transform: translateY(-50%);

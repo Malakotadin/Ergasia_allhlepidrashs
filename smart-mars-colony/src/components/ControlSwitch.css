@@ -1,0 +1,25 @@
+.control-switch {
+    display: inline;
+    width: 100%;
+    margin: 16px 0;
+}
+
+.control-switch p {
+    flex-basis: 100%;
+    margin: 0 auto;
+}
+
+.control-switch button {
+    font: inherit;
+    color: #ffffff;
+    background: #143c4c;
+    border: 2px solid #f8ffb8;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.control-switch button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
