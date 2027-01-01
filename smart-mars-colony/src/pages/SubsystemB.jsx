@@ -65,7 +65,7 @@ export default function SubsystemB() {
     <main className="subB">
 
       <header>
-        {screen === 'menu'
+        {screen === 'menu' || screen === 'help'
           ? (
             <Link to="/" aria-label="Αρχική">
               <img src={home} alt="" />
@@ -78,7 +78,11 @@ export default function SubsystemB() {
           <img className="title" src={title} alt="Υποσύστημα Β" />
         </h2>
 
-        <button onClick={() => go('help')} aria-label="Βοήθεια">
+        <button
+          onClick={() => go(screen === 'help' ? 'menu' : 'help')}
+          aria-label="Βοήθεια"
+          aria-expanded={screen === 'help'}
+        >
           ?
         </button>
       </header>

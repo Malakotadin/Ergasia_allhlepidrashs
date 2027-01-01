@@ -29,27 +29,39 @@ export default function Home() {
 
   return (
     <main className="home">
-      <h1>Smart Mars Colony</h1>
 
-      <button
-        className="home-help"
-        onClick={() => setHelp(!help)}
-        aria-label="Βοήθεια"
-        aria-expanded={help}
-      >
-        ?
-      </button>
+      {help ? (
+        <>
+          <button
+            className="home-help"
+            onClick={() => setHelp(false)}
+            aria-label="Βοήθεια"
+            aria-expanded={help}
+          >
+            ?
+          </button>
 
-      {help && (
-        <div>
-          <h3>ΒΟΗΘΕΙΑ</h3>
-          <p>Διαλέξτε ρόλο και πατήστε ένα υποσύστημα.</p>
-          <p>Μόνο ο κάτοχος του ελέγχου εκτελεί εντολές.</p>
-          <p>O έλεγχος αλλάζει μέσα από τη σελίδα του υποσυστήματος,</p>
-          <p>μεταξύ του υπευθύνου και του συντονιστή.</p>
+          <div>
+            <h3>ΒΟΗΘΕΙΑ</h3>
+            <p>Διαλέξτε ρόλο και πατήστε ένα υποσύστημα.</p>
+            <p>Μόνο ο κάτοχος του ελέγχου εκτελεί εντολές.</p>
+            <p>O έλεγχος αλλάζει μέσα από τη σελίδα του υποσυστήματος,</p>
+            <p>μεταξύ του υπευθύνου και του συντονιστή.</p>
 
-        </div>
-      )}
+          </div>
+        </>
+      ) : (
+        <>
+          <h1>Smart Mars Colony</h1>
+
+          <button
+            className="home-help"
+            onClick={() => setHelp(true)}
+            aria-label="Βοήθεια"
+            aria-expanded={help}
+          >
+            ?
+          </button>
 
       <label>
         Ενεργός ρόλος:{' '}
@@ -89,10 +101,12 @@ export default function Home() {
                 : alerts.length ? 'Προσοχή' : 'Ολα λειτουργούν σωστά'}
             </p>
 
-            <p>Έλεγχος: {roles[owner[id]]}</p>
-          </section>
-        ))}
-      </div>
+                <p>Έλεγχος: {roles[owner[id]]}</p>
+              </section>
+            ))}
+          </div>
+        </>
+      )}
     </main>
   );
 }
