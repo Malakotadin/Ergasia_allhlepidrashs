@@ -449,6 +449,7 @@ export default function SubsystemB() {
             {Object.values(state.loads).some(Boolean) ? (
                 <>
                   {' '}Με παύση: {hours(previewLoads(applyLoad(state.loads, 'all', false)).autonomyH)}.
+                  <br/>
                   <FixButton label="Παύση αναβλητών"
                     disabled={locked || !!state.loadJob}
                     onConfirm={() => actions.scheduleLoad('all', false, 0)} />
