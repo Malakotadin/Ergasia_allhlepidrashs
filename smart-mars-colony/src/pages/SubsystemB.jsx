@@ -21,6 +21,20 @@ const Icon = ({ src, label, ...props }) => (
   </button>
 );
 
+function FixButton({ label, pending, disabled, onConfirm }) {
+  const [ask, setAsk] = useState(false);
+  if (pending) return <span> Επισκευή σε εξέλιξη…</span>;
+  return (
+    <>
+      {' '}
+      <button disabled={disabled} onClick={() => { if (ask) onConfirm(); setAsk(!ask); }}>
+        {ask ? 'Επιβεβαίωση;' : label}
+      </button>
+      {ask && <button onClick={() => setAsk(false)}>Ακύρωση</button>}
+    </>
+  );
+}
+
 export default function SubsystemB() {
   const { state, values, actions, preview: previewLoads } = useSubsystem();
 
@@ -293,12 +307,12 @@ export default function SubsystemB() {
                   onChange={(e) => setDelay(e.target.value)}
                 />
               </label>
-
               {!waitOk && (
                 <p role="alert">
                   Η καθυστέρηση πρέπει να είναι μη αρνητικός ακέραιος.
                 </p>
               )}
+              {!waitOk && <button onClick={() => setDelay('0')}>Διόρθωση</button>}
               <div className="row">
                 <Icon
                   src={cross}
@@ -431,29 +445,47 @@ export default function SubsystemB() {
               : ` ακτινοβολία ${values.G} W/m², παραγωγή ${values.pvKW.toFixed(1)} kW.`}
             {' '}Θέρμανση: {values.heatingKW.toFixed(1)} kW.
             Εξετάστε την παύση αναβλητών φορτίων.
+            {' '}
+            {Object.values(state.loads).some(Boolean) ? (
+                <>
+                  {' '}Με παύση: {hours(previewLoads(applyLoad(state.loads, 'all', false)).autonomyH)}.
+                  <FixButton label="Παύση αναβλητών"
+                    disabled={locked || !!state.loadJob}
+                    onConfirm={() => actions.scheduleLoad('all', false, 0)} />
+                </>
+
+              ) : <><br />Τα αναβλητά φορτία είναι σε παύση.</>}
           </p>
         )}
         {state.tankL === 0 ? (
           <p role="alert">
             Critical: Η δεξαμενή άδειασε. Δεν υπάρχει νερό.
             Ελέγξτε την ανακύκλωση και τυχόν διαρροή.
+            <FixButton label="Ανεφοδιασμός νερού" disabled={locked}
+                onConfirm={actions.refillTank} />
           </p>
         ) : state.tankL <= limits.tankReserveL && (
           <p role="alert">
             Προσοχή: Το νερό έφτασε στο απόθεμα ασφαλείας
             ({Math.round(state.tankL)} L). Η άρδευση δεν είναι διαθέσιμη.
+            <FixButton label="Ανεφοδιασμός νερού" disabled={locked}
+                onConfirm={actions.refillTank} />
           </p>
         )}
         {state.sensorLost && (
           <p role="alert">
             Απώλεια του αισθητήρα.
             Η πρόβλεψη υποθέτει μηδενική παραγωγή.
+            <FixButton label="Επανασύνδεση" pending={state.repairs.sensorLost}
+            disabled={locked} onConfirm={() => actions.fix('sensorLost')} />
           </p>
         )}
 
         {state.leak && (
           <p role="alert">
             Διαρροή νερού: {values.flows.leak} L/h.
+            <FixButton label="Επισκευή διαρροής" pending={state.repairs.leak}
+            disabled={locked} onConfirm={() => actions.fix('leak')} />
           </p>
         )}
 
@@ -461,6 +493,8 @@ export default function SubsystemB() {
           <p role="alert">
             Critical: Η μπαταρία εξαντλήθηκε. Η παραγωγή δεν καλύπτει
             την κατανάλωση.
+            <FixButton label="Εφεδρική φόρτιση" disabled={locked}
+              onConfirm={actions.chargeBattery} />
           </p>
         )}
         

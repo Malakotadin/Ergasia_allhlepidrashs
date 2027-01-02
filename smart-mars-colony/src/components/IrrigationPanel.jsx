@@ -48,14 +48,17 @@ export default function IrrigationPanel() {
     ? 'Υπάρχει ήδη προγραμματισμένη άρδευση.'
     : irrigationError(amount, delay, state.tankL, values.waterNet);
   const tankAfter = Math.round(state.tankL + (values.waterNet * delay) / 60 - amount);
+  const noWater = error === 'Δεν υπάρχει αρκετό νερό';
+  const hideActions = state.irrigation || noWater;
 
   const edit = (set) => (e) => { set(e.target.value); setConfirming(false); };
+
+  const back = () => { setConfirming(false); setZone(null); };
 
   const accept = () => {
     if (!confirming) return setConfirming(true);
     actions.irrigate(zone, amount, delay);
-    setConfirming(false);
-    setZone(null);
+    back();
   };
 
   return (
@@ -75,18 +78,28 @@ export default function IrrigationPanel() {
       </div>
       {pending}
       {error && <p role="alert">{error}</p>}
+      {noWater && (
+        <button className="irr-cancel" disabled={locked} onClick={actions.refillTank}>
+          Ανεφοδιασμός νερού
+        </button>
+      )}
       {!error && confirming && (
         <p role="status">{amount} L σε {delay} λεπτά. Δεξαμενή μετά: {tankAfter} L. Πατήστε ξανά ✓.</p>
       )}
 
-      <div className="irr-actions">
-        <button aria-label={confirming ? 'Πίσω' : 'Ακύρωση'} onClick={() => (confirming ? setConfirming(false) : setZone(null))}>
-          <img src={cross} alt="" />
-        </button>
-        <button aria-label={confirming ? 'Επιβεβαίωση' : 'Προεπισκόπηση'} disabled={!!error || locked} onClick={accept}>
-          <img src={check} alt="" />
-        </button>
-      </div>
+      {!hideActions && (
+        <div className="irr-actions">
+          <button aria-label={confirming ? 'Πίσω' : 'Ακύρωση'} onClick={() => (confirming ? setConfirming(false) : setZone(null))}>
+            <img src={cross} alt="" />
+          </button>
+          <button aria-label={confirming ? 'Επιβεβαίωση' : 'Προεπισκόπηση'} disabled={!!error || locked} onClick={accept}>
+            <img src={check} alt="" />
+          </button>
+        </div>
+      )}
+      {hideActions && (
+        <button className="irr-cancel" onClick={back}>Πίσω στις ζώνες</button>
+      )}
     </div>
   );
 }

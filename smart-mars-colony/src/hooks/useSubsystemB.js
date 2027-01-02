@@ -45,6 +45,7 @@ const initialState = {
     loadJob: null, // δεν υπαρχει προγραμματισμένη αλλαγή φορτίου
     message: '', // μηνυμα προς τον χρηστη
     waterMessage: '', //μηνυμα προς τον χρήστη οσον αφορά την αρδευση
+    repairs: {},
 
 };
 
@@ -142,6 +143,13 @@ function step(s) {
         next.loads = applyLoad(next.loads, 'all', false);
         //next.message = 'αδεια μπαταρία';
     }
+    next.repairs = {...s.repairs };
+    Object.entries(s.repairs).forEach(([key, at]) => {
+        if (!s[key] || next.minute >= at) {
+            next[key] = false;
+            delete next.repairs[key];
+        }
+    });
     return next;
 }
 
@@ -163,6 +171,9 @@ export function SubsystemProvider({ children }) {
             set({ irrigation: { zone, liters, at: state.minute + delay }, waterMessage: `Προγραμματίστηκε άρδευση στη ζώνη ${zone}.` }),
         scheduleLoad: (key, on, delay) =>
             set({ loadJob: { key, on, at: state.minute + delay }, message: 'προγραμματίστηκε.' }),
+        fix: (key) => setState((s) => ({...s, repairs: {...s.repairs, [key]: s.minute + 5 } })),
+        refillTank: () => set({ tankL: limits.tankMaxL }),
+        chargeBattery: () => set({ batteryKWh: 30 }),
         cancel: (job) => set({
             [job]: null,
             [job === 'irrigation' ? 'waterMessage' : 'message']: 'Ο προγραμματισμός ακυρώθηκε.'
