@@ -47,7 +47,7 @@ export default function SubsystemB() {
 
   // Load selection and scheduling
   const [pick, setPick] = useState(null); // { key, on }
-  const [delay, setDelay] = useState('0');
+  const [delay, setDelay] = useState('5');
 
   // Irrigation form values and preview are managed by IrrigationPanel.
 
@@ -73,7 +73,7 @@ export default function SubsystemB() {
   const go = (name) => {
     setScreen(name);
     setPick(null);
-    setDelay('0');
+    setDelay('5');
   };
 
 
@@ -312,7 +312,7 @@ export default function SubsystemB() {
                   Η καθυστέρηση πρέπει να είναι μη αρνητικός ακέραιος.
                 </p>
               )}
-              {!waitOk && <button onClick={() => setDelay('0')}>Διόρθωση</button>}
+              {!waitOk && <button onClick={() => setDelay('5')}>Διόρθωση</button>}
               <div className="row">
                 <Icon
                   src={cross}
@@ -484,6 +484,7 @@ export default function SubsystemB() {
         {state.leak && (
           <p role="alert">
             Διαρροή νερού: {values.flows.leak} L/h.
+            <br/>
             <FixButton label="Επισκευή διαρροής" pending={state.repairs.leak}
             disabled={locked} onConfirm={() => actions.fix('leak')} />
           </p>
