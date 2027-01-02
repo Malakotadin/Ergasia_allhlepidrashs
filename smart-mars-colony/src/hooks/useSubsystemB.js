@@ -34,7 +34,7 @@ const initialState = {
     storm: false, // δεν υπαρχει καταιγίδα
     leak: false, //den iparxei diarroi
     sensorLost: false, // ο αισθητηρας λειτουργει
-    dust: 5, // arxiko pososto skonis
+    dust: 0, // arxiko pososto skonis
     //paused: false, // το σύστημα δεν είναι σε παυση
     batteryKWh: 100, //αρχική ενέργεια μπαταρίας
     tankL: 1000, // αρχική ποσότητα νερού στη δεξαμενή
@@ -158,7 +158,7 @@ export function SubsystemProvider({ children }) {
 
     const set = (patch) => setState((s) => ({...s, ...patch }));
     const actions = {
-        toggle: (key) => setState((s) => ({...s, [key]: !s[key] })),
+        toggle: (key) => setState((s) => ({...s, [key]: !s[key], batteryKWh: key === 'storm' && !s.storm ? 30 : s.batteryKWh, })),
         irrigate: (zone, liters, delay) =>
             set({ irrigation: { zone, liters, at: state.minute + delay }, waterMessage: `Προγραμματίστηκε άρδευση στη ζώνη ${zone}.` }),
         scheduleLoad: (key, on, delay) =>

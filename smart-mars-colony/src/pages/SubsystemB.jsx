@@ -244,7 +244,10 @@ export default function SubsystemB() {
                 {state.loads[key] ? `${d.kW} kW` : 'σε παύση'}
               </button>
             ))}
-
+            <button className="tile" disabled={!!state.loadJob || locked}
+              onClick={() => setPick({ key: 'all', on: false })}>
+              Παύση όλων
+            </button>
           </div>
           {state.message && <p role="status">{state.message}</p>}
 
